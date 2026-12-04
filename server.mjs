@@ -26,7 +26,7 @@ const server = http.createServer(async (req, res) => {
     createReadStream(file).pipe(res);
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('404 - not found (PHP pages and admin/ only work on the live server)');
+    res.end('404 - not found');
   }
 });
 server.on('error', e => {
