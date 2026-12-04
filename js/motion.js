@@ -56,8 +56,9 @@
     if(row)tl.from(row.children,{y:28,opacity:0,duration:.9,stagger:.12},'-=.7');
     if(orb)tl.from(orb,{opacity:0,scale:.85,duration:1.6,ease:'power2.out'},0);
     // parallax as the content slides up over the hero
-    if(h1)gsap.to('.hero-copy',{yPercent:-18,opacity:.25,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
-    if(orb)gsap.to(orb,{yPercent:-12,scale:.92,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+    const pinned=innerWidth>=900; // phones scroll the hero normally, so its text must stay readable
+    if(pinned&&h1)gsap.to('.hero-copy',{yPercent:-18,opacity:.25,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+    if(pinned&&orb)gsap.to(orb,{yPercent:-12,scale:.92,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
   }
 
   // ---------- inner page header intro ----------

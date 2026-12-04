@@ -72,12 +72,12 @@ $$('.top-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(
   function size(){
     dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
     if(W>=900){cx=W*.74;cy=H*.48;R=Math.min(W*.175,H*.31,290);return}
-    // phones/tablets: fit the globe in the free space between the header and the headline
-    const h1=$('.hero h1'),copy=$('.hero-copy'),top=96;
+    // phones/tablets: full-width globe, centred between the header and the headline
+    const h1=$('.hero h1'),copy=$('.hero-copy'),top=84;
     const textTop=h1&&copy?copy.offsetTop+h1.offsetTop:H*.55; // layout position, unaffected by scroll animations
-    const avail=Math.max(120,textTop-top-16);
-    R=Math.max(50,Math.min(W*.34,avail/2.35,170));
-    cx=W*.6;cy=top+avail/2;
+    const avail=Math.max(120,textTop-top-8);
+    R=Math.max(50,Math.min(W*.43,avail/2.2));
+    cx=W/2;cy=top+avail/2;
   }
   size();addEventListener('resize',size);
   if(document.fonts)document.fonts.ready.then(size);
