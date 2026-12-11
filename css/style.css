@@ -12,10 +12,12 @@
   /* text */
   --ink:#edeff5; --ink-2:#c3c7d3; --ink-3:#8a91a5; --ink-4:#5b6275;
   --r-sm:12px; --r:20px; --r-lg:28px; --max:1240px;
+  /* site-wide background picture, held still behind the page; the page-coloured veil keeps text readable in both themes */
+  --site-bg:linear-gradient(color-mix(in srgb,var(--bg) 84%,transparent),color-mix(in srgb,var(--bg) 84%,transparent)),url("../images/site-bg.png") center/cover fixed var(--bg);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:var(--bg)}
-body{font-family:"Geist",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:"Geist",system-ui,sans-serif;background:var(--site-bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--blue);color:#fff}
@@ -64,7 +66,11 @@ h3{font-family:"Geist",sans-serif;font-size:22px;font-weight:600;letter-spacing:
 
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 96px;overflow:hidden;isolation:isolate}
-#orb{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+/* hero picture: covers the whole hero; a page-coloured fade on the text side keeps the heading readable */
+#orb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1;display:block}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 85%,transparent) 35%,color-mix(in srgb,var(--bg) 20%,transparent) 70%,transparent 100%)}
+@media (max-width:899px){.hero::after{background:linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 88%,transparent) 50%,color-mix(in srgb,var(--bg) 15%,transparent) 85%)}}
 .floor{position:absolute;left:-25%;right:-25%;bottom:-2px;height:42%;z-index:-2;pointer-events:none;
   background-image:linear-gradient(rgba(77,123,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(77,123,255,.22) 1px,transparent 1px);
   background-size:72px 72px;transform:perspective(520px) rotateX(62deg);transform-origin:50% 100%;
@@ -349,7 +355,7 @@ textarea.short{min-height:96px}
 
 /* ================= hero -> content "curtain" scroll ================= */
 .hero{position:sticky;top:0;z-index:0}
-.hero ~ *{position:relative;z-index:1;background:var(--bg)}
+.hero ~ *{position:relative;z-index:1;background:var(--site-bg)}
 .hero + .slides-wrap{border-radius:32px 32px 0 0;border-top:1px solid var(--line);padding-top:40px;
   box-shadow:0 -40px 80px -20px rgba(0,0,0,.85);margin-top:-1px}
 .hero + .slides-wrap::before{content:"";position:absolute;left:50%;top:14px;width:44px;height:4px;border-radius:4px;background:var(--line-2);transform:translateX(-50%)}

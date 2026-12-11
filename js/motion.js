@@ -54,11 +54,11 @@
     const tl=gsap.timeline({defaults:{ease:'power4.out'}});
     if(h1)tl.from(split(h1),{yPercent:115,rotate:4,duration:1.1,stagger:.07},.15);
     if(row)tl.from(row.children,{y:28,opacity:0,duration:.9,stagger:.12},'-=.7');
-    if(orb)tl.from(orb,{opacity:0,scale:.85,duration:1.6,ease:'power2.out'},0);
+    if(orb)tl.from(orb,{opacity:0,scale:1.08,duration:1.6,ease:'power2.out'},0);
     // parallax as the content slides up over the hero
     const pinned=innerWidth>=900; // phones scroll the hero normally, so its text must stay readable
     if(pinned&&h1)gsap.to('.hero-copy',{yPercent:-18,opacity:.25,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
-    if(pinned&&orb)gsap.to(orb,{yPercent:-12,scale:.92,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+    if(pinned&&orb)gsap.to(orb,{yPercent:-6,scale:1.14,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
   }
 
   // ---------- inner page header intro ----------
