@@ -2,19 +2,6 @@
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
-// ---- light / dark theme toggle (choice remembered per browser) ----
-const root=document.documentElement;
-const isLight=()=>root.dataset.theme==='light';
-(()=>{
-  const b=$('#themeBtn');if(!b)return;
-  const label=()=>b.setAttribute('aria-label',isLight()?'Switch to dark mode':'Switch to light mode');
-  label();
-  b.addEventListener('click',()=>{
-    root.dataset.theme=isLight()?'dark':'light';label();
-    try{localStorage.setItem('abt-theme',root.dataset.theme)}catch(e){}
-  });
-})();
-
 // ---- mobile menu ----
 const nav=$('#nav'),menuBtn=$('#menuBtn');
 if(nav&&menuBtn){
