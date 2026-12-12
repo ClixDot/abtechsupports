@@ -80,3 +80,11 @@ $$('.rv').forEach(el=>io.observe(el));
   const inp=$('#cvFile'),out=$('#cvName');if(!inp||!out)return;
   inp.addEventListener('change',()=>{out.textContent=inp.files[0]?inp.files[0].name:'No file chosen'});
 })();
+
+// ---- service pages: video section; shows "coming soon" until the video file exists ----
+$$('.video-box').forEach(box=>{
+  const v=box.querySelector('video'),src=v&&v.querySelector('source');if(!src)return;
+  const none=()=>box.classList.add('no-video');
+  src.addEventListener('error',none);
+  fetch(src.getAttribute('src'),{method:'HEAD'}).then(r=>{if(!r.ok)none()}).catch(none);
+});

@@ -467,3 +467,19 @@ html.lenis,html.lenis body{height:auto}
   .hero{padding-bottom:74px}
   .wa{width:50px;height:50px;right:14px;bottom:14px}
 }
+
+/* ================= service pages: video section ================= */
+.video-sec{padding-top:96px}
+.video-box{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-lg);padding:0;background:#000}
+.video-box video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.video-soon{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;color:#edeff5;padding:24px;
+  background:linear-gradient(rgba(5,6,10,.72),rgba(5,6,10,.82)),var(--poster) center/cover}
+.video-box.no-video video{visibility:hidden}
+.video-box.no-video .video-soon{display:flex}
+@media (max-width:600px){.video-sec{padding-top:72px}.video-box{aspect-ratio:4/3}}
+.video-icon{position:relative;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;padding-left:4px;color:#fff;
+  background:var(--grad);box-shadow:0 14px 44px -8px rgba(77,123,255,.7)}
+.video-icon::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(255,255,255,.45);animation:videoPulse 2s ease-out infinite}
+@keyframes videoPulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
+@media (max-width:600px){.video-icon{width:64px;height:64px}.video-icon svg{width:24px;height:24px}}
+@media (prefers-reduced-motion:reduce){.video-icon::before{animation:none}}
